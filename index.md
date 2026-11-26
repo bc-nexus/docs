@@ -1,0 +1,26 @@
+---
+layout: default
+title: Documentation
+description: Documentation for BC Nexus extensions for Microsoft Dynamics 365 Business Central.
+---
+
+# Documentation
+
+Extensions for Microsoft Dynamics 365 Business Central by BC Nexus · Hilfe zu den Erweiterungen von BC Nexus
+{: .subtitle}
+
+<div class="apps">
+  <div class="app">
+    <h3>Stock Timeline</h3>
+    <p>Projected inventory per item as a waterfall chart – counting only stock in bins that are really available.</p>
+    <a href="stock-timeline/">English</a> · <a href="stock-timeline/de/">Deutsch</a>
+  </div>
+  <div class="app">
+    <h3>Data Manager Tool</h3>
+    <p>Mass-update, delete and import data in any Business Central table – logged and reversible.</p>
+    <a href="https://www.bc-nexus.de/data-manager-tool---hilfe">Hilfe / Help</a>
+  </div>
+</div>
+
+Questions or problems? Fragen oder Probleme? Write to / Schreiben Sie an
+[support@bc-nexus.de](mailto:support@bc-nexus.de).

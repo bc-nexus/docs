@@ -1,0 +1,11 @@
+title: BC Nexus Docs
+description: Documentation for BC Nexus extensions for Microsoft Dynamics 365 Business Central
+url: https://docs.bc-nexus.de
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+exclude:
+  - README.md
+  - CLAUDE.md
+  - "*.ps1"

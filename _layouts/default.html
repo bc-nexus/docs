@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}BC Nexus Docs</title>
+  {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
+  <link rel="icon" href="{{ '/assets/logo.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/logo.png' | relative_url }}" alt="" width="40" height="40">
+        <span>BC Nexus <em>Docs</em></span>
+      </a>
+      {% if page.alt %}
+      <nav class="lang">
+        {% if page.lang == 'de' %}<a href="{{ page.alt | relative_url }}" hreflang="en">English</a><span>Deutsch</span>
+        {% else %}<span>English</span><a href="{{ page.alt | relative_url }}" hreflang="de">Deutsch</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="wrap content">
+    {{ content }}
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <span>© {{ site.time | date: '%Y' }} BC Nexus</span>
+      <span>
+        <a href="https://www.bc-nexus.de/">bc-nexus.de</a> ·
+        <a href="mailto:support@bc-nexus.de">support@bc-nexus.de</a> ·
+        <a href="https://www.bc-nexus.de/impressum">{% if page.lang == 'de' %}Impressum{% else %}Legal notice{% endif %}</a> ·
+        <a href="https://www.bc-nexus.de/datenschutz">{% if page.lang == 'de' %}Datenschutz{% else %}Privacy{% endif %}</a> ·
+        <a href="https://www.bc-nexus.de/eula">EULA</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
