@@ -3,8 +3,8 @@
 Public help pages for the BC Nexus Business Central extensions, built by GitHub Pages (Jekyll) from
 this repo `bc-nexus/docs` (public!). Custom domain via `CNAME` → `docs.bc-nexus.de`.
 
-- **Public repo:** never put customer names, customer data, tenant details, internal notes, prices
-  under negotiation or anything from Markus' employer here. Screenshots only from BC Nexus sandboxes
+- **Public repo:** only content meant for the public help site. No customer names or data, no tenant
+  details, no internal notes or decisions (those belong in the private repos). Screenshots only from BC Nexus sandboxes
   with CRONUS data.
 - One folder per app: `<app>/index.md` (English, primary) and `<app>/de/index.md` (German, "Sie").
   Front matter: `layout: default`, `lang`, `alt` (URL of the other language), `title`, `description`.
