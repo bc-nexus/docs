@@ -21,6 +21,11 @@ Extensions for Microsoft Dynamics 365 Business Central by BC Nexus · Hilfe zu d
     <a href="stock-allotment/">English</a> · <a href="stock-allotment/de/">Deutsch</a>
   </div>
   <div class="app">
+    <h3>Price Import</h3>
+    <p>Import sales and purchase prices from Excel or CSV – check and preview first, undo if needed.</p>
+    <a href="price-import/">English</a> · <a href="price-import/de/">Deutsch</a>
+  </div>
+  <div class="app">
     <h3>Data Manager Tool</h3>
     <p>Mass-update, delete and import data in any Business Central table – logged and reversible.</p>
     <a href="https://www.bc-nexus.de/data-manager-tool---hilfe">Hilfe / Help</a>
