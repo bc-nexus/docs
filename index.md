@@ -16,6 +16,11 @@ Extensions for Microsoft Dynamics 365 Business Central by BC Nexus · Hilfe zu d
     <a href="stock-timeline/">English</a> · <a href="stock-timeline/de/">Deutsch</a>
   </div>
   <div class="app">
+    <h3>Stock Allotment</h3>
+    <p>How much of an item a single customer can get today and at every receipt – with a protected stock for all other customers.</p>
+    <a href="stock-allotment/">English</a> · <a href="stock-allotment/de/">Deutsch</a>
+  </div>
+  <div class="app">
     <h3>Data Manager Tool</h3>
     <p>Mass-update, delete and import data in any Business Central table – logged and reversible.</p>
     <a href="https://www.bc-nexus.de/data-manager-tool---hilfe">Hilfe / Help</a>
