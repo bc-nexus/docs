@@ -91,7 +91,9 @@ Preis.
 | Ersetzen (alten Preis beenden) | der aktuelle Preis endet am Vortag des neuen Startdatums, eine neue Zeile kommt hinzu |
 | Ändern (gleiches Startdatum) | es gibt einen Preis mit demselben Startdatum, er wird geändert |
 | Unverändert | der Preis ist gleich – es passiert nichts |
-| Überspringen | die Zeile ist ausgeschlossen oder hat einen Fehler |
+| Überspringen | die Zeile ist ausgeschlossen |
+
+Zeilen mit **Fehlern** behalten die Aktion, die sie hätten, werden aber nicht übernommen.
 
 Die **Übersicht** zeigt Anzahl Zeilen, neue, geänderte und unveränderte Preise, Preiserhöhungen und -senkungen, große
 Abweichungen, Warnungen, Fehler und **Neue Preislisten**. In den Zeilen sehen Sie **Alter Preis**, **Neuer Preis** und

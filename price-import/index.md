@@ -90,7 +90,9 @@ Choose **Check**. Every line gets a **Status** (OK, Warning, Error), a **Message
 | Replace (end old price) | the current price ends the day before the new starting date, a new line is added |
 | Update (same starting date) | a price with the same starting date exists and is changed |
 | Unchanged | the price is the same – nothing happens |
-| Skip | the line is excluded or has an error |
+| Skip | the line is excluded |
+
+Lines with **errors** keep the action they would have, but are not applied.
 
 The **Summary** shows the number of lines, new, changed and unchanged prices, price increases and decreases, large
 deviations, warnings, errors and **New Price Lists**. In the lines you see **Old Price**, **New Price** and
