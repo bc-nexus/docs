@@ -25,8 +25,9 @@ Warenausgang kann je Lagerort ausgeschlossen werden. So sehen Sie früher, wann 
 3. [Das Diagramm lesen](#das-diagramm-lesen)
 4. [Die Liste unter dem Diagramm](#die-liste-unter-dem-diagramm)
 5. [Was wird berücksichtigt?](#was-wird-berücksichtigt)
-6. [Berechtigungen](#berechtigungen)
-7. [Häufige Fragen](#häufige-fragen)
+6. [Engpassliste](#engpassliste)
+7. [Berechtigungen](#berechtigungen)
+8. [Häufige Fragen](#häufige-fragen)
 </div>
 
 ## Einrichtung
@@ -36,10 +37,15 @@ Die Einrichtung erledigt einmalig eine Person aus IT oder Logistik mit dem Berec
 
 1. Über die Suche (**Alt+Q**) **Einrichtung Bestandszeitachse** öffnen.
 2. Unter **Lagerorte** alle Lagerorte eintragen, deren Bestand zählen soll.
-3. Einen Lagerort markieren und darunter bei **Ausgeschlossene Lagerplätze des markierten
-   Lagerorts** die Plätze eintragen, deren Ware **nicht** als verfügbar gelten soll
-   (z. B. Wareneingang, Sperrlager). Das geht nur bei Lagerorten mit **Lagerplatz obligatorisch**;
-   bei Lagerorten ohne Lagerplätze wird der Bestand aus den Artikelposten berechnet.
+3. Einen Lagerort markieren und darunter bei **Ausgeschlossene und markierte Lagerplätze des markierten
+   Lagerorts** Plätze mit besonderer Behandlung eintragen:
+   - **Ausschließen**: Die Ware gilt **nicht** als verfügbar (z. B. Sperrlager, Warenausgang).
+   - **Mitzählen und gelb markieren**: Die Ware zählt zum Anfangsbestand, wird aber **gelb** im unteren Teil
+     des Anfangsbalkens gezeigt (z. B. Wareneingang, Wareneingangsprüfung – die Ware ist da, aber noch nicht
+     eingelagert).
+
+   Das geht nur bei Lagerorten mit **Lagerplatz obligatorisch**; bei Lagerorten ohne Lagerplätze wird der
+   Bestand aus den Artikelposten berechnet.
 4. Optional unter **Zusätzliche Ereignisse** festlegen, was außer normalen Belegen mitzählt:
 
 | Option | Wirkung |
@@ -83,6 +89,7 @@ Im Kopf stehen:
 | Element | Bedeutung |
 |---|---|
 | **Grauer Balken** am Anfang | Verfügbarer Anfangsbestand am Arbeitsdatum, ohne ausgeschlossene Lagerplätze |
+| **Gelber Teil** des Anfangsbalkens | Teil des Anfangsbestands auf Plätzen mit der Behandlung **Mitzählen und gelb markieren** (auch in Legende und Tooltip) |
 | **Grüner Balken** | Zugang (z. B. Bestellung, Fertigungsauftrag, Umlagerung) – der Bestand steigt |
 | **Roter Balken** | Bedarf (z. B. Verkaufsauftrag, Komponentenbedarf) – der Bestand sinkt |
 | **Balken mit gestricheltem Rand** am Arbeitsdatum | **Überfällig**: alle Zugänge bzw. Bedarfe mit Datum in der Vergangenheit, zu je einem Balken zusammengefasst |
@@ -123,6 +130,7 @@ Jede Zeile ist ein Ereignis, die erste Zeile ist der Anfangsbestand.
 | Herkunft | Belegart |
 | Menge | Zugang positiv, Bedarf negativ (in Basiseinheit) |
 | Voraussichtlicher Lagerbestand | Bestand nach diesem Ereignis – **rot**, wenn negativ |
+| Davon auf markierten Lagerplätzen | Nur in der Zeile Anfangsbestand: der Teil auf Plätzen mit der Behandlung Mitzählen und gelb markieren |
 
 Aktionen: **Aktualisieren** (neu berechnen), **Beleg anzeigen** (markierte Zeile öffnen),
 **Einrichtung** und – wenn eingerichtet – die Aktion für die weitere Verfügbarkeit.
@@ -137,6 +145,53 @@ dem lagerplatzgenauen Anfangsbestand.
 **Nur wenn eingeschaltet:** Verkaufsrahmenaufträge, Rahmenbestellungen, Absatzplanung und Planungsvorschläge.
 
 **Nicht berücksichtigt:** Direktlieferungen.
+
+## Engpassliste
+
+Die Engpassliste zeigt **alle Bedarfe, die innerhalb der Beschaffungszeit nicht gedeckt sind** – über alle
+Artikel, mit einem Terminvorschlag.
+
+**Öffnen:** über die Suche **Engpassliste**. **Berechnen** erstellt die Liste neu und ersetzt das alte
+Ergebnis. Die Liste bleibt bis zur nächsten Berechnung gespeichert; die Spalte **Berechnet am** zeigt, von
+wann sie ist.
+
+**Was steht drin?** Jeder Bedarf, nach dem der voraussichtliche Bestand unter null fällt – vom Überfälligen
+bis **Arbeitsdatum + Beschaffungszeit** (wie die WBZ-Linie der Bestandszeitachse) – aber nur
+
+- Zeilen aus **freigegebenen Verkaufsaufträgen** und
+- **Komponenten von Fertigungsaufträgen**, die zu einem freigegebenen Verkaufsauftrag gehören oder zu gar
+  keinem (Lagerfertigung).
+
+Alle anderen Belege zählen im Bestand mit, erscheinen aber nicht in der Liste. Gerechnet wird wie in der
+Bestandszeitachse (gleiche Lagerorte, Lagerplätze und Optionen der Einrichtung). Artikel mit Varianten
+werden je Variante geprüft.
+
+| Spalte | Inhalt |
+|---|---|
+| Bedarfsdatum | Termin des Bedarfs – **rot**, wenn überfällig |
+| Artikelnr., Beschreibung, Art, Belegnr., Auftragsnr., Herkunft | wie in der Bestandszeitachse |
+| Zugewiesene Benutzer-ID | wie in der Bestandszeitachse |
+| Bedarfsmenge | Menge des Bedarfs |
+| **Fehlmenge** | Der Teil des Bedarfs, der nicht gedeckt ist |
+| Nächster Zugang am | Datum des nächsten Zugangs nach dem Bedarf (Beleg einblendbar) |
+| **Terminvorschlag** | Frühester Tag, ab dem der Bestand für diesen Bedarf reicht und bis zum Ende der Beschaffungszeit nicht mehr unter null fällt – frühestens das Arbeitsdatum. **Leer**, wenn die bekannten Zugänge innerhalb der Beschaffungszeit nicht reichen. |
+
+**Aktionen:** **Beleg anzeigen**, **Bestandszeitachse** (des Artikels), **Nur meine Zeilen** / **Alle
+Zeilen** (Filter auf die zugewiesene Benutzer-ID), **Einrichtung**.
+
+**Einrichtung, Gruppe Engpassliste:**
+
+- **Artikelfilter**: Feld auswählen und festlegen, welche Artikel geprüft werden (z. B. nach
+  Artikelkategorie oder Lagerbuchungsgruppe). Leer = alle Lagerartikel.
+- **Zeitraum Engpassliste ohne Beschaffungszeit**: gilt für Artikel ohne Beschaffungszeit, z. B. 4W.
+  Leer = alle künftigen Bedarfe dieser Artikel.
+
+### Automatische Berechnung
+
+**Automatische Berechnung** öffnet den Aufgabenwarteschlangenposten der Engpassliste. Beim ersten Mal wird
+er angelegt: Montag bis Freitag um 05:00, Status **Angehalten**. Zeiten prüfen und den Status auf
+**Bereit** setzen – dann ist die Liste morgens fertig. Während der Berechnung bleibt die bisherige Liste
+lesbar; das neue Ergebnis ersetzt sie am Ende.
 
 ## Berechtigungen
 
@@ -156,6 +211,9 @@ Bestandszeitachse zeigt nur, was der Benutzer auch sonst sehen darf:
   Montage, Service und Projekte,
 - je nach Einrichtung Rahmenaufträge, Rahmenbestellungen, Absatzplanung und Planungsvorschlag.
 
+Zum Berechnen der Engpassliste genügt **Bestandszeitachse - Benutzer**. Für die automatische Berechnung
+braucht man zusätzlich die üblichen Rechte für die Aufgabenwarteschlange.
+
 Faustregel: Wer schon **Artikelverfügbarkeit nach Ereignis** öffnen kann, dem fehlt meist höchstens
 das Leserecht auf die Lagerplatzposten. Für **Beleg anzeigen** braucht der Benutzer außerdem das Recht,
 die jeweilige Belegseite zu öffnen. Für die Aktion der weiteren Verfügbarkeit braucht er das
@@ -164,7 +222,8 @@ Ausführungsrecht auf die eingerichtete Codeunit – das regelt die Erweiterung,
 ## Häufige Fragen
 
 **Warum ist der Anfangsbestand kleiner als der Lagerbestand auf der Artikelkarte?**
-Ware auf ausgeschlossenen Lagerplätzen und an nicht eingerichteten Lagerorten zählt nicht.
+Ware auf ausgeschlossenen Lagerplätzen und an nicht eingerichteten Lagerorten zählt nicht. Ware auf
+markierten Lagerplätzen zählt mit – sie ist der gelbe Teil des Anfangsbalkens.
 
 **Was bedeutet der Balken mit gestricheltem Rand?**
 Belege, deren Termin schon vorbei ist. Sie zählen ab dem Arbeitsdatum, sind im Diagramm

@@ -24,8 +24,9 @@ per location. You see earlier when an item runs short.
 3. [Reading the chart](#reading-the-chart)
 4. [The event list](#the-event-list)
 5. [What is included?](#what-is-included)
-6. [Permissions](#permissions)
-7. [FAQ](#faq)
+6. [Shortage list](#shortage-list)
+7. [Permissions](#permissions)
+8. [FAQ](#faq)
 </div>
 
 ## Setup
@@ -34,10 +35,15 @@ Setup is done once by someone from IT or logistics with the permission set **Sto
 
 1. Search (**Alt+Q**) for **Stock Timeline Setup**.
 2. Under **Locations**, add all locations whose stock should count.
-3. Select a location and enter the bins whose stock should **not** count as available under
-   **Excluded Bins of the Selected Location** (for example receiving or quarantine). This works for
-   locations with **Bin Mandatory**; for locations without bins the stock is taken from the item
-   ledger entries.
+3. Select a location and enter bins with a special treatment under **Excluded and Highlighted Bins of
+   the Selected Location**:
+   - **Exclude**: the stock does **not** count as available (for example quarantine or shipping).
+   - **Count and Highlight**: the stock counts in the start balance, but is shown in **yellow** in the lower
+     part of the start bar (for example receiving or quality control – the goods are there, but not yet put
+     away).
+
+   This works for locations with **Bin Mandatory**; for locations without bins the stock is taken from the
+   item ledger entries.
 4. Optionally, under **Additional Events**, choose what counts in addition to regular documents:
 
 | Option | Effect |
@@ -80,6 +86,7 @@ The header shows:
 | Element | Meaning |
 |---|---|
 | **Grey bar** at the start | Available start balance on the work date, without excluded bins |
+| **Yellow part** of the start bar | Part of the start balance in bins with the treatment **Count and Highlight** (also in the legend and the tooltip) |
 | **Green bar** | Supply (purchase order, production order, transfer …) – inventory goes up |
 | **Red bar** | Demand (sales order, component need …) – inventory goes down |
 | **Bar with dashed border** on the work date | **Overdue**: all supply or demand dated in the past, combined into one bar each |
@@ -118,6 +125,7 @@ Each line is an event; the first line is the start balance.
 | Source | Document type |
 | Quantity | Supply positive, demand negative (base unit of measure) |
 | Projected Inventory | Inventory after this event – **red** if negative |
+| Thereof in Highlighted Bins | Start balance line only: the part in bins with the treatment Count and Highlight |
 
 Actions: **Refresh**, **Show Document** (open the selected line), **Setup** and – if set up – the
 additional availability action.
@@ -132,6 +140,52 @@ the standard page **Item Availability by Event**, but with the bin-accurate star
 suggestions.
 
 **Not included:** drop shipments.
+
+## Shortage list
+
+The shortage list shows **all demand that is not covered within the lead time** – across all items, with a
+suggested date.
+
+**Open:** search for **Shortage List**. **Calculate** creates the list again and replaces the previous
+result. The list is stored until the next calculation; the column **Calculated At** shows when it was
+calculated.
+
+**What is listed?** Every demand after which the projected inventory falls below zero – from overdue
+demand up to **work date + lead time** (like the lead time line of the timeline) – but only
+
+- lines of **released sales orders** and
+- **production order components** that belong to a released sales order or to no sales order at all
+  (make-to-stock).
+
+All other documents count in the inventory, but are not listed. The calculation is the same as in the
+timeline (same locations, bins and options of the setup). Items with variants are checked per variant.
+
+| Column | Content |
+|---|---|
+| Demand Date | Date of the demand – **red** if overdue |
+| Item No., Description, Type, Document No., Sales Order No., Source | as in the timeline |
+| Assigned User ID | as in the timeline |
+| Demand Quantity | Quantity of the demand |
+| **Shortage Quantity** | The part of the demand that is not covered |
+| Next Receipt Date | Date of the next supply after the demand (document can be shown) |
+| **Suggested Date** | First day from which the inventory covers this demand and does not fall below zero again until the end of the lead time – at the earliest the work date. **Empty** if the known supply within the lead time is not enough. |
+
+**Actions:** **Show Document**, **Stock Timeline** (of the item), **Only My Lines** / **All Lines** (filter
+on the assigned user), **Setup**.
+
+**Setup, group Shortage List:**
+
+- **Item Filter**: choose the field to set which items are checked (for example by item category or
+  inventory posting group). Empty = all inventory items.
+- **Shortage Period without Lead Time**: applies to items without a lead time, for example 4W. Empty = all
+  future demand of these items.
+
+### Automatic calculation
+
+**Automatic Calculation** opens the job queue entry of the shortage list. The first time it is created:
+Monday to Friday at 05:00, status **On Hold**. Check the times and set the status to **Ready** – then the
+list is ready in the morning. While the job runs, the previous list stays readable; the new result
+replaces it at the end.
 
 ## Permissions
 
@@ -151,6 +205,9 @@ what the user may see anyway:
   assembly, service and projects,
 - depending on the setup, blanket orders, demand forecast and planning worksheet.
 
+The permission set **Stock Timeline - User** is enough to calculate the shortage list. Setting up the
+automatic calculation needs the usual permissions for the job queue.
+
 Rule of thumb: whoever can already open **Item Availability by Event** usually only lacks read
 permission on warehouse entries. **Show Document** also needs permission to open the document page.
 The additional availability action needs execute permission on the configured codeunit – this is
@@ -159,7 +216,8 @@ handled by the extension it comes from.
 ## FAQ
 
 **Why is the start balance lower than the inventory on the item card?**
-Stock in excluded bins and at locations that are not set up does not count.
+Stock in excluded bins and at locations that are not set up does not count. Stock in highlighted bins
+does count – it is the yellow part of the start bar.
 
 **What does the bar with the dashed border mean?**
 Documents whose date has already passed. They count from the work date, are combined in the chart and
