@@ -26,6 +26,11 @@ Extensions for Microsoft Dynamics 365 Business Central by BC Nexus · Hilfe zu d
     <a href="price-import/">English</a> · <a href="price-import/de/">Deutsch</a>
   </div>
   <div class="app">
+    <h3>Login Messages</h3>
+    <p>Show a picture or text to users when they sign in – greetings, maintenance windows, deadlines.</p>
+    <a href="login-messages/">English</a> · <a href="login-messages/de/">Deutsch</a>
+  </div>
+  <div class="app">
     <h3>Data Manager Tool</h3>
     <p>Mass-update, delete and import data in any Business Central table – logged and reversible.</p>
     <a href="https://www.bc-nexus.de/data-manager-tool---hilfe">Hilfe / Help</a>
